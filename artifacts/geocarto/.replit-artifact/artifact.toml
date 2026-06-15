@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Geocarto Engenharia"
+version = "1.0.0"
+id = "artifacts/geocarto"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23939
+
+[services.development]
+run = "pnpm --filter @workspace/geocarto run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/geocarto", "run", "build" ]
+publicDir = "artifacts/geocarto/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23939"
+BASE_PATH = "/"

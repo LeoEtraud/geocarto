@@ -1,0 +1,62 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "o6TAtdJLbTkRF0CVJJWm9"
+uri = "file://artifacts/geocarto/src/assets/hero.png"
+type = "image"
+title = "Aerial drone survey landscape"
+
+[[generated]]
+id = "YSyCQ3_Fe4WXC1ZftQjvA"
+uri = "file://artifacts/geocarto/src/assets/project-drone.png"
+type = "image"
+title = "Drone survey of forest boundary"
+
+[[generated]]
+id = "g5Ca5Uuj3MOdxRVUuSBSI"
+uri = "file://artifacts/geocarto/src/assets/project-urban.png"
+type = "image"
+title = "Urban cadastral survey"
+
+[[generated]]
+id = "5KWsg8sqMXNGqFRKRlnrM"
+uri = "file://artifacts/geocarto/src/assets/project-env.png"
+type = "image"
+title = "Environmental assessment"
+
+[[generated]]
+id = "wHEjBzz9okMhkr_dvIEwx"
+uri = "file://artifacts/geocarto/src/assets/team-1.png"
+type = "image"
+title = "Civil Engineer Headshot"
+
+[[generated]]
+id = "aAr_inoGSsfZDFN0IM_Q3"
+uri = "file://artifacts/geocarto/src/assets/team-2.png"
+type = "image"
+title = "Environmental Engineer Headshot"
+
+[[generated]]
+id = "NQYMfJ81cbhbzzl6TH_rL"
+uri = "file://artifacts/geocarto/src/assets/team-3.png"
+type = "image"
+title = "Topographer Headshot"
+
+[[generated]]
+id = "gGFT5ic76OWED5vpcrDf6"
+uri = "file://artifacts/geocarto/src/assets/eq-drone.png"
+type = "image"
+title = "Drone Equipment"
+
+[[generated]]
+id = "FIlHdTN2irwa9UuDyd4b5"
+uri = "file://artifacts/geocarto/src/assets/eq-gnss.png"
+type = "image"
+title = "GNSS Equipment"
+
+[[generated]]
+id = "PtG5YL568c45t32UP67-T"
+uri = "file://artifacts/geocarto/src/assets/eq-station.png"
+type = "image"
+title = "Total Station Equipment"
