@@ -1,6 +1,5 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
 import { MapPin, BookOpen } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import {
@@ -23,23 +22,16 @@ import {
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-
-const contactFormSchema = z.object({
-  nome: z.string().min(2, "Nome é obrigatório"),
-  email: z.string().email("E-mail inválido"),
-  telefone: z.string().min(10, "Telefone inválido"),
-  servico: z.string({ required_error: "Selecione um serviço" }),
-  mensagem: z.string().min(10, "Mensagem muito curta"),
-  lgpd: z.boolean().refine((val) => val === true, "Você precisa aceitar os termos de privacidade"),
-});
-
-type ContactFormValues = z.infer<typeof contactFormSchema>;
+import { contactFormSchema, type ContactFormValues } from "@/lib/contact-form-schema";
+import { formatName, formatPhone } from "@/lib/masks";
 
 export function Contact() {
   const { toast } = useToast();
 
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
+    mode: "onBlur",
+    reValidateMode: "onChange",
     defaultValues: {
       nome: "",
       email: "",
@@ -114,7 +106,7 @@ export function Contact() {
 
           <div className="lg:col-span-3 bg-background p-8 md:p-10 rounded-sm border border-border shadow-sm">
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6" noValidate>
                 <div className="grid md:grid-cols-2 gap-6">
                   <FormField
                     control={form.control}
@@ -123,7 +115,14 @@ export function Contact() {
                       <FormItem>
                         <FormLabel>Nome Completo</FormLabel>
                         <FormControl>
-                          <Input placeholder="Seu nome" {...field} data-testid="input-nome" />
+                          <Input
+                            placeholder="Seu nome completo"
+                            autoComplete="name"
+                            maxLength={120}
+                            {...field}
+                            onChange={(event) => field.onChange(formatName(event.target.value))}
+                            data-testid="input-nome"
+                          />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -136,7 +135,16 @@ export function Contact() {
                       <FormItem>
                         <FormLabel>E-mail</FormLabel>
                         <FormControl>
-                          <Input placeholder="seu@email.com" {...field} data-testid="input-email" />
+                          <Input
+                            type="email"
+                            placeholder="seu@email.com"
+                            autoComplete="email"
+                            inputMode="email"
+                            maxLength={254}
+                            {...field}
+                            onBlur={(event) => field.onChange(event.target.value.trim())}
+                            data-testid="input-email"
+                          />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -153,8 +161,12 @@ export function Contact() {
                         <FormLabel>Telefone / WhatsApp</FormLabel>
                         <FormControl>
                           <Input
-                            placeholder="(00) 00000-0000"
+                            placeholder="(98) 99999-9999"
+                            autoComplete="tel"
+                            inputMode="numeric"
+                            maxLength={15}
                             {...field}
+                            onChange={(event) => field.onChange(formatPhone(event.target.value))}
                             data-testid="input-telefone"
                           />
                         </FormControl>
@@ -168,7 +180,7 @@ export function Contact() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>Serviço de Interesse</FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <Select onValueChange={field.onChange} value={field.value}>
                           <FormControl>
                             <SelectTrigger data-testid="select-servico">
                               <SelectValue placeholder="Selecione um serviço" />
@@ -199,6 +211,7 @@ export function Contact() {
                         <Textarea
                           placeholder="Descreva brevemente sua necessidade ou projeto..."
                           className="min-h-[120px]"
+                          maxLength={1000}
                           {...field}
                           data-testid="input-mensagem"
                         />
