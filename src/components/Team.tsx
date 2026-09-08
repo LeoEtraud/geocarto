@@ -68,7 +68,7 @@ export function Team() {
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
               key={member.name}
-              className="bg-white rounded-sm border border-border overflow-hidden group"
+              className="bg-white rounded-2xl border border-border overflow-hidden group shadow-[0_10px_28px_rgba(0,0,0,0.12)] hover:shadow-[0_18px_44px_rgba(0,0,0,0.2)] transition-shadow"
             >
               <div className="aspect-square overflow-hidden bg-muted">
                 <img

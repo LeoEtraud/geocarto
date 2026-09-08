@@ -40,7 +40,7 @@ export function Hero() {
           <div className="flex flex-wrap gap-4">
             <button
               onClick={() => scrollToSection("contato")}
-              className="bg-accent hover:bg-accent/90 text-primary-foreground font-bold px-8 py-4 rounded-sm transition-all shadow-lg"
+              className="bg-amber-400 hover:bg-amber-300 text-primary font-bold px-8 py-4 rounded-sm transition-all shadow-[0_4px_14px_rgba(251,191,36,0.45)]"
               data-testid="hero-cta-primary"
             >
               Solicitar Orçamento

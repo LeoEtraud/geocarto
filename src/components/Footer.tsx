@@ -17,15 +17,14 @@ export function Footer() {
         <div className="grid md:grid-cols-4 gap-12 mb-16">
           <div className="md:col-span-1">
             <div
-              className="flex flex-col mb-6 cursor-pointer"
+              className="flex items-center mb-6 cursor-pointer"
               onClick={() => scrollToSection("inicio")}
             >
-              <span className="text-2xl font-bold font-display tracking-wider text-white">
-                GEOCARTO
-              </span>
-              <span className="text-[0.65rem] tracking-[0.3em] text-accent font-semibold uppercase">
-                ENGENHARIA
-              </span>
+              <img
+                src="/assets/logo.jpeg"
+                alt="Geocarto Engenharia"
+                className="h-14 w-auto object-contain rounded-sm cursor-pointer"
+              />
             </div>
             <p className="text-white/70 mb-6">
               Precisão, tecnologia e responsabilidade em soluções territoriais e ambientais.

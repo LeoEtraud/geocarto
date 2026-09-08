@@ -42,7 +42,7 @@ export function About() {
               viewport={{ once: true }}
               transition={{ delay: i * 0.2 }}
               key={item.title}
-              className="bg-background border border-border p-8 rounded-sm hover:shadow-lg transition-all"
+              className="bg-primary/5 border border-primary/15 p-8 rounded-sm hover:shadow-lg transition-all"
             >
               <div className="w-14 h-14 bg-secondary/10 rounded-full flex items-center justify-center mb-6">
                 <item.icon className="text-secondary w-7 h-7" />

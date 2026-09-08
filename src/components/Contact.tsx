@@ -244,13 +244,15 @@ export function Contact() {
                   )}
                 />
 
-                <Button
-                  type="submit"
-                  className="w-full bg-secondary hover:bg-secondary/90 text-white font-bold h-12 rounded-sm"
-                  data-testid="button-submit-contact"
-                >
-                  Enviar Mensagem
-                </Button>
+                <div className="flex justify-center">
+                  <Button
+                    type="submit"
+                    className="inline-flex w-auto bg-secondary hover:bg-secondary/90 text-white font-bold h-10 px-12 py-2.5 text-sm rounded-sm"
+                    data-testid="button-submit-contact"
+                  >
+                    Enviar Mensagem
+                  </Button>
+                </div>
               </form>
             </Form>
           </div>

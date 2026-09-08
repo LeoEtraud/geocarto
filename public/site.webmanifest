@@ -1,0 +1,25 @@
+{
+  "name": "Geocarto Engenharia",
+  "short_name": "Geocarto",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "theme_color": "#0D2847",
+  "background_color": "#0D2847",
+  "display": "standalone"
+}
